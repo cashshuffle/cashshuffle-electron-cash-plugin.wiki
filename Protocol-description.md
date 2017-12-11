@@ -2,7 +2,7 @@
 
 ## Motivation
 
-This protocol is python implemetation of protocol described in [this paper](https://crypsys.mmci.uni-saarland.de/projects/CoinShuffle/coinshuffle.pdf)  
+This protocol is python implemetation of protocol described in [this paper](https://crypsys.mmci.uni-saarland.de/projects/CoinShuffle/coinshuffle.pdf) and inspired by [this java implementation](https://github.com/DanielKrawisz/Shufflepuff). 
 
 ## General protocol description
 
