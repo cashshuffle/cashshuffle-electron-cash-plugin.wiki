@@ -2,7 +2,7 @@
 
 ## General
 
-The server should support TLSv1.2 between the client and server and use protobuf [specification](https://github.com/cashshuffle/cashshuffle-electron-cash-plugin/blob/master/protobuf/message.proto) for messages. It should only receive messages of the `Packets` type. All messages should have a stop-symbol (&#9166;) at the end of the message.
+The server should support TLSv1.2 between the client and server and use the following protobuf [specification](https://github.com/cashshuffle/cashshuffle-electron-cash-plugin/blob/master/protobuf/message.proto) for messages. It should only receive messages of the `Packets` type. All messages should have a stop-symbol (&#9166;) at the end of the message.
 
 ## Enter the shuffling pool
 
