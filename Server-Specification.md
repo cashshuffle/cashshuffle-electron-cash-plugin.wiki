@@ -15,6 +15,7 @@ packet {
   }
   registration: {
    amount: value_in_satoshis
+  }
 } 
 ```
 
