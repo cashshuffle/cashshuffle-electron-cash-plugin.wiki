@@ -98,9 +98,9 @@ packet {
 
 ## Losing the connection
 
-If one of the player closes their connection during a round of cash shuffling, players should begin new Round without the missing player.
+If one of the player closes their connection during a round of cash shuffling, players should begin a new round without the missing player.
 
-The server should send the new round incoming message. 
+The server should send the new round message to remaining participants. 
 
 ```python
 packet {
