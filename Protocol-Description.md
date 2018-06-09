@@ -20,7 +20,7 @@ Player initial state configured by the next patameters and objects:
 * `logchan` is an logging channel for logging the evoluation of players state
 * `session` is unique identificator of shuffling round for player
 * `phase` is a phase of protocol round
-* `amout` of bitcoins for shuffling
+* `amount` of bitcoins for shuffling
 * `fee` for bitcoin transaction
 * `sk` is a player signing key object for signing the messages and transaction
 * `players` is an dictionary (associative array, kv-storage) where keys correspond to the number of player in the pool and value correspond to players verification key
@@ -37,11 +37,14 @@ Succesfull final state represent the properly made multiple inputs and outputs t
 
 Coin object should be able to make the following:
 
-* `coin.address(public_kye)` - this method should get an wallet address from players public key
+* `coin.address(public_key)` - this method should get an wallet address from players public key
 * `coin.sufficient_funds(address, amount)` - this method should check for sufficient amount of funds in output with selected address
-* `coin.check_double_spend(transaction)` - this method should check for possible double spend from inputs in transaction  
-* `coin.make_transaction(amount, fee, inputs, outputs, changes)` - this method should prepare the transaction with selscted amount and fee for the inputs, outputs and change outputs for players. inputs, and changes is expect to be dictionary with players verification keys as a keys and addresses as a values. Outputs in supposed to be vector or set.    
-
+* `coin.make_unsigned_transaction(amount, fee, inputs, outputs, changes)` - this method should prepare the unsigned transaction with selected amount and fee for the inputs, outputs and change outputs for players. inputs, and changes is expected to be dictionary with players verification keys as a keys and addresses as a values. Outputs in supposed to be vector or set.
+* `get_transaction_signature(transaction, secret_key, verification_key)` - this method should return signature for transaction. Signature should be made with specified secret_key corresponding to specified verification key.      
+* `add_transaction_signatures(transaction, signatures)` - add the signatures to coinjoined transaction. Signatures is expected to be dictionary with inputs public keys as a key and signature as a value.
+* `verify_tx_signature(signature, transaction, verification_key)` - this method verifies the correspondence of transaction signature to public key.
+* `broadcast_transaction(transaction)` - broadcast raw transaction to blockchain network.
+* `verify_signature(signature, message, verification_key)` - this method verifies the signature of message to verification key. It is used for verifing the sender of messages from players from pool. 
 ### Crypto object
 
 Crtypto object should be able to make the following:
