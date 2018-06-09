@@ -63,6 +63,17 @@ Messages object should have the following fields:
 * `messages.phases` -  represent the aliases for the phases of the protocol
 
 Messages object should have the following methods:
+* `messages.blame_reason(name) - returns the number of blame reason by its name`
+* `messages.make_greeting(verification_key, amount)` - this method makes a greeting message for entering the pool with verification_key
+* `messages.blame_the_liar(accused)` - this method forms the message to blame the liar accused by a player
+* `messages.blame_insufficient_funds(accused)` - this method forms the message to blame the players insufficient funds accused by a player
+* `messages.blame_equivocation_failure(accused, invalid_packets=None)` - this method forms the message to blame the player who send invalid hash. Invalid packets consist the packets with bad hash
+* `messages.blame_missing_output(accused)` - this method forms the message to blame accused by the player whose message do not have the players output
+* `messages.blame_shuffle_failure(accused, hash_value)` - this method forms the message to blame the player with bad hash value
+* `messages.blame_shuffle_and_equivocation_failure(accused, encryption_key, decryption_key, invalid_packets)` - this methods form the blame message accused by the the player with invalid encryption decryption key. Invalid packet used to prove it.
+* `messages.blame_invalid_signature(accused)` - this method forms the blame message accused by the player with invalid signature
+* `messages.blame_wrong_transaction_signature(accused)` - this method forms the blame message accused by the player with wrong transaction signature.
+* `` 
 * `messages.add_encryption_key(ek, change)` - add a packet which is contain encryption key (ek) and a change address.
 * `messages.add_str(string)` - add a packet which contain the string
 * `messages.add_hash(hash_value)` - add a packet with hash_value. 
@@ -76,7 +87,6 @@ Messages object should have the following methods:
 * `messages.get_from_key()` - get the from_key value from the _last_ packet
 * `messages.get_to_key()` - get the to_key value from the _last_ packet
 * `messages.get_encryption_key()` - get the encryption key from the _last_ packet
-* `messages.form_the_last_packet(sk, session, number, vk_from, vk_to, phase)` - form the packet for the send. `sk` is a singing key object. `session` is a session value, `number` is a number value, `vk_from` is a sender verification key, `vk_to` is a receiver verifivation key. If `vk_to` is set to `None` than message broadcasted for all players in the pool. `phase` is a phase of the protocol
 * `messages.form_all_packets(sk, session, number, vk_from, vk_to, phase)` - form all packets for the send. `sk` is a singing key object. `session` is a session value, `number` is a number value, `vk_from` is a sender verification key, `vk_to` is a receiver verifivation key. If `vk_to` is set to `None` than message broadcasted for all players in the pool. `phase` is a phase of the protocol
 
 Messages are prepared for sending with serialization:
