@@ -49,9 +49,12 @@ Coin object should be able to make the following:
 
 Crtypto object should be able to make the following:
 * `crypto.generate_the_key_pair()` - this method should generate the Ecnryption\Decryption key pair
+* `crytpo.export_private_key()` - this method should get the private (Decryption) key from the generated key pair
 * `crytpo.export_public_key()` - this method should get the public (Encryption) key from the generated key pair
 * `crypto.encrypt(message , pubkey)` - this method should encrypt the message with public key (`pubkey`)
 * `crypto.decrypt(message)` - this method should decrypt message from ciphertext. It raise an exception if decryption is failed
+* `restore_from_privkey(secret_string)` - this method restore the encryption/decryption keypair from private key expressed in a hex form. 
+* `hash(text)` - computes the hash of the text. In this realization `sha224` choosen as hashing function.
  
 ### Messages object
 
