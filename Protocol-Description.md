@@ -73,7 +73,20 @@ Messages object should have the following methods:
 * `messages.blame_shuffle_and_equivocation_failure(accused, encryption_key, decryption_key, invalid_packets)` - this methods form the blame message accused by the the player with invalid encryption decryption key. Invalid packet used to prove it.
 * `messages.blame_invalid_signature(accused)` - this method forms the blame message accused by the player with invalid signature
 * `messages.blame_wrong_transaction_signature(accused)` - this method forms the blame message accused by the player with wrong transaction signature.
-* `` 
+* `messages.get_new_addresses()` - get new addresses from the packets
+* `messages.get_hashes()` - get hashes from packets
+* `messages.add_signature(signature)` - add new packet with signature
+* `messages.encryption_keys_count()` - counts the number of encryption keys
+* `messages.get_signature()` - gets the signature from the last packet
+* `messages.get_blame_reason()` - gets the blame reason from the last packet
+* `messages.get_accused_key()` - get the key of player accused for blame from the last packet
+* `messages.get_invalid_packets()` - get the invalid packets value from the last packet
+* `messages.get_public_key()` - get the public key from the last packet
+* `messages.get_decryption_key()` - gets the decryption key from the last packet
+* `messages.get_signatures_and_packets()` - gets signatures and packets
+* `messages.get_players()` - gets players from the packet
+* `messages.get_blame()` - gets blames from the packet
+* `messages.get_strs()` - gets strs values from the packets  
 * `messages.add_encryption_key(ek, change)` - add a packet which is contain encryption key (ek) and a change address.
 * `messages.add_str(string)` - add a packet which contain the string
 * `messages.add_hash(hash_value)` - add a packet with hash_value. 
