@@ -1,7 +1,7 @@
 You can use bot if you want to use in scripts. 
 
 ```
-usage: bot.py [-h] [--testnet] -P PORT -S SERVER
+usage: python3 plugins/shuffle/bot.py [-h] [--testnet] -P PORT -S SERVER
               [-A {1000000.0,100000.0,1000.0}] [-F FEE] -K KEY -N NEW_ADDRESS
               -C CHANGE
 
