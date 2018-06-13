@@ -27,4 +27,4 @@ optional arguments:
                         change address
 ```
 
-Specify the CashShuffle server with `-S`, `-P` and `-I` parameters. Choose amount to shuffle and fee. Choose the limit of members in pool to enter (if pool have less number of members then specified bot will stopped). Specify the privite key with `-K` parameter. Specify the new address and change with `-N` and `-C` parameter 
+Specify the CashShuffle server with `-S`, `-P` and `-I` parameters. Choose amount (with `-A` key) to shuffle and fee (with `-F`). Choose the limit (`-L` key) of members in pool to enter (if pool have less number of members then specified bot will stopped). Specify the privite key with `-K` parameter. Specify the new address and change with `-N` and `-C` parameter 
