@@ -10,32 +10,34 @@ pip install schedule
 ## Usage
 
 ```
-usage: bot.py [-h] [--testnet] -P PORT -I STAT_PORT -S SERVER
-              [-A {1000000.0,100000.0,1000.0}] [-F FEE] [-L LIMIT] -K KEY -N
-              NEW_ADDRESS -C CHANGE [-T PERIOD]
+usage: bot.py [-h] [--testnet] [--ssl] -P PORT -I STAT_PORT -S SERVER [-F FEE]
+              [-L LIMIT] -W WALLET [--password PASSWORD] [-T PERIOD]
 
 CashShuffle bot
 
 optional arguments:
   -h, --help            show this help message and exit
   --testnet             Use Testnet
+  --ssl                 enable ssl
   -P PORT, --port PORT  cashshuffle server port
   -I STAT_PORT, --stat-port STAT_PORT
                         cashshuffle statistics server port
   -S SERVER, --server SERVER
                         cashshuffle server port
-  -A {1000000.0,100000.0,1000.0}, --amount {1000000.0,100000.0,1000.0}
-                        amount to shuffle
   -F FEE, --fee FEE     fee value
   -L LIMIT, --limit LIMIT
                         minimal number of players to enter the pool
-  -K KEY, --key KEY     private key of input address
-  -N NEW_ADDRESS, --new-address NEW_ADDRESS
-                        output address
-  -C CHANGE, --change CHANGE
-                        change address
+  -W WALLET, --wallet WALLET
+                        wallet
+  --password PASSWORD   wallet password
   -T PERIOD, --period PERIOD
                         period for checking the server in minutes
 ```
 
-Specify the CashShuffle server with `-S`, `-P` and `-I` parameters. Choose amount (with `-A` key) to shuffle and fee (with `-F`). Choose the limit (`-L` key) of members in pool to enter (if pool have less number of members then specified bot will stopped). Specify the privite key with `-K` parameter. Specify the new address and change with `-N` and `-C` parameter 
+# Description
+
+This bot is used to support shuffling. You choose standard electrum wallet to be a regular shuffling participant. You can specify the wallet file with `-W` parameter. Then you choose the server you want to support. You should specify server address (`-S`), port (`-P`) and statistics port (`I`). If server use ssl encryption use `--ssl` key to specify it. If your wallet is encrypted with password use ('--password') parameter to give bot access to the wallet. Yes it not looks safe to do it in a such way, but for now it is it. 
+
+Bot is supposed to check choosen server to find someone in the pool, who want to shuffle his coins. You can specify the minimal number of players to enter the pool (`-L`) and period for checking the pool (`-T`). If bot enters the pool it check for sufficient funds to assist the shuffling. It also use fresh address unused address for shuffling output and the input address as a change. If there is no funds to support shuffling bot skip this round. 
+
+You can try it on testnet first with `--testnet` key specified 
