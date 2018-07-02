@@ -11,7 +11,8 @@ pip install schedule
 
 ```
 usage: bot.py [-h] [--testnet] [--ssl] -P PORT -I STAT_PORT -S SERVER [-F FEE]
-              [-L LIMIT] -W WALLET [--password PASSWORD] [-T PERIOD]
+              [-L LIMIT] [-M MAXIMUM_PER_POOL] -W WALLET [--password PASSWORD]
+              [-T PERIOD]
 
 CashShuffle bot
 
@@ -27,6 +28,8 @@ optional arguments:
   -F FEE, --fee FEE     fee value
   -L LIMIT, --limit LIMIT
                         minimal number of players to enter the pool
+  -M MAXIMUM_PER_POOL, --maximum-per-pool MAXIMUM_PER_POOL
+                        maximal number of players to support the pool
   -W WALLET, --wallet WALLET
                         wallet
   --password PASSWORD   wallet password
